@@ -1,0 +1,176 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebsiteBanLaptop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebsiteBanLaptop.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* Tối ưu hóa hiệu ứng hover cho các liên kết ở chân trang */
+        .footer-link {
+            text-decoration: none;
+            color: #adb5bd;
+            transition: color 0.2s ease-in-out;
+        }
+
+            .footer-link:hover {
+                color: #00a9e0 !important;
+                padding-left: 4px;
+                transition: all 0.2s ease-in-out;
+            }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #2d2d2d;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+            .social-icon:hover {
+                background-color: #00a9e0;
+                color: #ffffff;
+                transform: translateY(-3px);
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom shadow-sm mb-3" style="background-color: #002d72;">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" asp-controller="Products" asp-action="Index">
+                    <i class="fa-solid fa-laptop-code me-2 text-warning"></i>LAPTOP<span style="color: #00a9e0;">STORE</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-semibold px-3" asp-controller="Products" asp-action="Index">
+                                <i class="fa-solid fa-house me-1"></i>Trang Chủ
+                            </a>
+                        </li>
+
+                        @if (HttpContextAccessor.HttpContext?.Session.GetString("AdminRole") == "IsAdmin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold px-3" asp-controller="Products" asp-action="Create">
+                                    <i class="fa-solid fa-plus me-1"></i>Thêm Sản Phẩm (Admin)
+                                </a>
+                            </li>
+
+                            @if (HttpContextAccessor.HttpContext?.Session.GetString("AdminRole") == "IsAdmin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white fw-semibold px-3" asp-controller="Cart" asp-action="ManageOrders">
+                                        <i class="fa-solid fa-truck me-1"></i> Quản Lý Đơn Hàng
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-3">
+                        @if (HttpContextAccessor.HttpContext?.Session.GetString("AdminRole") == "IsAdmin")
+                        {
+                            <span class="text-warning fw-bold"><i class="fa-solid fa-user-shield me-1"></i>Admin</span>
+                            <a asp-controller="Products" asp-action="LogoutAdmin" class="btn btn-sm btn-outline-danger rounded-pill px-3">Đăng xuất</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Products" asp-action="LoginAdmin" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="fa-solid fa-lock me-1"></i>Hệ thống</a>
+                        }
+
+                        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-light position-relative rounded-pill px-3 py-2">
+                            <i class="fa-solid fa-cart-shopping me-1"></i> Giỏ hàng
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container" style="min-height: 50vh;">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="text-white pt-5 mt-5" style="background-color: #1a1a1a;">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold text-uppercase mb-3" style="color: #00a9e0;">
+                        <i class="fa-solid fa-laptop-code me-2"></i>Laptop Store
+                    </h5>
+                    <p class="text-muted small lh-lg">
+                        Hệ thống bán lẻ laptop uy tín hàng đầu, chuyên cung cấp các dòng máy máy tính văn phòng, laptop gaming và máy trạm đồ họa cao cấp chính hãng.
+                    </p>
+                    <p class="text-muted small mb-1"><i class="fa-solid fa-location-dot me-2 text-warning"></i> 123 Đường Ba Tháng Hai, Quận 10, TP. Hồ Chí Minh</p>
+                    <p class="text-muted small mb-1"><i class="fa-solid fa-phone me-2 text-warning"></i> Hotline: 1900 xxxx (08:00 - 21:00)</p>
+                    <p class="text-muted small"><i class="fa-solid fa-envelope me-2 text-warning"></i> Email: support@laptopstore.com</p>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="fw-bold text-uppercase mb-3 fs-6 text-white border-bottom border-secondary pb-2">Chính Sách</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link small">Chính sách bảo hành</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Chính sách đổi trả 1-1</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Chính sách vận chuyển</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Bảo mật thông tin</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold text-uppercase mb-3 fs-6 text-white border-bottom border-secondary pb-2">Hỗ Trợ Khách Hàng</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link small">Hướng dẫn mua hàng online</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Phương thức thanh toán</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Mua trả góp lãi suất 0%</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Tra cứu đơn hàng của bạn</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold text-uppercase mb-3 fs-6 text-white border-bottom border-secondary pb-2">Kết Nối Với Chúng Tôi</h5>
+                    <p class="text-muted small mb-3">Theo dõi hệ thống qua mạng xã hội để cập nhật các chương trình khuyến mãi mới nhất.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-icon" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-4 pt-3 border-top border-secondary align-items-center pb-3">
+                <div class="col-md-6 text-center text-md-start text-muted small">
+                    &copy; 2026 - <strong class="text-white">Laptop Store</strong>. Bản quyền dự án niên luận mã nguồn mở ASP.NET Core MVC.
+                </div>
+                <div class="col-md-6 text-center text-md-end text-muted small mt-2 mt-md-0">
+                    Thiết kế bởi <span style="color: #00a9e0;" class="fw-bold">Admin Cửa Hàng</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

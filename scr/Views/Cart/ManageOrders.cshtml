@@ -1,0 +1,71 @@
+﻿@model IEnumerable<WebsiteBanLaptop.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn giao hàng";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark"><i class="fa-solid fa-truck-ramp-box me-2 text-warning"></i>DANH SÁCH ĐƠN HÀNG CẦN GIAO</h2>
+        <span class="badge bg-danger fs-6">Có @Model.Count() đơn hàng</span>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 p-3">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Số điện thoại khách</th>
+                        <th>Ngày đặt hàng</th>
+                        <th>Sản phẩm đặt mua</th>
+                        <th>Tổng tiền thu hộ</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-center" style="width: 200px;">Hành động Admin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        // Đổi màu nền nhẹ nếu đơn đã giao xong để Admin dễ phân biệt
+                        string rowClass = item.Status == "Giao hàng thành công" ? "table-success" : "";
+
+                        <tr class="@rowClass">
+                            <td class="fw-bold text-secondary">#@item.OrderID</td>
+                            <td class="fw-bold text-primary fs-5">@item.CustomerPhone</td>
+                            <td class="small text-muted">@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td style="max-width: 300px;" class="small">@item.ProductDetails</td>
+                            <td class="text-danger fw-bold">@item.TotalAmount.ToString("#,##0") ₫</td>
+
+                            <td class="text-center">
+                                @if (item.Status == "Giao hàng thành công")
+                                {
+                                    <span class="badge bg-success fw-bold px-2 py-1.5"><i class="fa-solid fa-circle-check me-1"></i>Đã giao xong</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark fw-bold px-2 py-1.5"><i class="fa-solid fa-clock me-1"></i>@item.Status</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                <div class="d-flex gap-2 justify-content-center">
+                                    @if (item.Status != "Giao hàng thành công")
+                                    {
+                                        <a asp-controller="Cart" asp-action="CompleteOrder" asp-route-id="@item.OrderID" class="btn btn-sm btn-success fw-bold px-2 rounded-pill shadow-sm">
+                                            <i class="fa-solid fa-check me-1"></i> Giao xong
+                                        </a>
+                                    }
+
+                                    <a asp-controller="Cart" asp-action="DeleteOrder" asp-route-id="@item.OrderID" class="btn btn-sm btn-outline-danger fw-bold px-2 rounded-pill" onclick="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này vĩnh viễn không?');">
+                                        <i class="fa-solid fa-trash-can me-1"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

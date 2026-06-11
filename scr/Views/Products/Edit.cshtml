@@ -1,0 +1,79 @@
+﻿@model WebsiteBanLaptop.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Laptop - Admin";
+}
+
+<div class="container mt-5" style="max-width: 850px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header text-white text-center py-4" style="background-color: #002d72;">
+            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2 text-warning"></i>CẬP NHẬT THÔNG TIN LAPTOP</h3>
+        </div>
+        <div class="card-body p-5">
+
+            <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+                <input type="hidden" asp-for="ProductID" />
+                <input type="hidden" asp-for="CategoryID" />
+                <input type="hidden" name="currentImage" value="@Model.ImageURL" />
+
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label asp-for="ProductName" class="form-label fw-bold">Tên Laptop</label>
+                        <input asp-for="ProductName" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label fw-bold">Giá bán (VNĐ)</label>
+                        <input asp-for="Price" class="form-control" type="number" step="any" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Quantity" class="form-label fw-bold">Số lượng trong kho</label>
+                        <input asp-for="Quantity" class="form-control" type="number" />
+                    </div>
+
+                    <div class="col-md-12 p-3 bg-light rounded border mb-2">
+                        <label class="form-label fw-bold text-primary"><i class="fa-solid fa-image me-1"></i> Hình ảnh Laptop</label>
+                        <div class="d-flex align-items-center gap-4 mt-2">
+                            <div class="text-center p-2 border bg-white rounded" style="width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;">
+                                <img src="~/images/@Model.ImageURL" class="img-fluid" style="max-height: 100px; object-fit: contain;">
+                            </div>
+                            <div class="flex-grow-1">
+                                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                                <small class="text-muted d-block mt-1">Để trống ô này nếu muốn giữ nguyên ảnh cũ.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="CPU" class="form-label fw-bold">Bộ vi xử lý (CPU)</label>
+                        <input asp-for="CPU" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="RAM" class="form-label fw-bold">Bộ nhớ (RAM)</label>
+                        <input asp-for="RAM" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="HardDrive" class="form-label fw-bold">Ổ cứng</label>
+                        <input asp-for="HardDrive" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="VGA" class="form-label fw-bold">Card đồ họa (VGA)</label>
+                        <input asp-for="VGA" class="form-control" />
+                    </div>
+                    <div class="col-md-12">
+                        <label asp-for="ScreenSize" class="form-label fw-bold">Kích thước màn hình</label>
+                        <input asp-for="ScreenSize" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4 border-top pt-3">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-warning text-dark rounded-pill px-5 fw-bold">Cập nhật ngay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

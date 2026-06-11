@@ -1,0 +1,32 @@
+﻿@model WebsiteBanLaptop.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa Sản Phẩm - Admin";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card border-danger shadow rounded-3">
+        <div class="card-header bg-danger text-white text-center py-4">
+            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-triangle-exclamation me-2"></i>CẢN BÁO NGUY HIỂM</h3>
+        </div>
+        <div class="card-body p-4 text-center">
+            <h5 class="text-secondary mb-3">Bạn có chắc chắn muốn xóa vĩnh viễn sản phẩm này không?</h5>
+
+            <div class="alert alert-secondary p-3 my-3">
+                <h4 class="fw-bold text-dark mb-0">@Model.ProductName</h4>
+                <p class="text-muted small mb-0 mt-1">Hành động này sẽ xóa dữ liệu trực tiếp trong SQL Server và không thể hoàn tác.</p>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="ProductID" />
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4">Hủy, giữ lại máy</a>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-bold">
+                        <i class="fa-solid fa-trash-can me-2"></i>Xác nhận Xóa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

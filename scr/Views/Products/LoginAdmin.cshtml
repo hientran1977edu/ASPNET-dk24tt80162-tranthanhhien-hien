@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập hệ quản trị";
+}
+
+<div class="container mt-5" style="max-width: 450px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header text-white text-center py-4" style="background-color: #002d72;">
+            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-lock me-2 text-warning"></i>ADMIN LOGIN</h3>
+            <small class="text-white-50">Khu vực hạn chế truy cập</small>
+        </div>
+        <div class="card-body p-4">
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center py-2" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>@ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="LoginAdmin" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tài khoản Admin</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-user text-secondary"></i></span>
+                        <input type="text" name="username" class="form-control" placeholder="Nhập tài khoản..." required />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Mật khẩu bảo mật</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-key text-secondary"></i></span>
+                        <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-3" style="background-color: #002d72;">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i>Đăng Nhập Hệ Thống
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container mt-5 text-center" style="max-width: 600px;">
+    <div class="card shadow border-0 p-5 rounded-3">
+        <div class="mb-4"><i class="fa-solid fa-circle-check display-1 text-success"></i></div>
+        <h2 class="fw-bold text-success mb-3">ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="text-secondary fs-5">
+            Đơn hàng của số điện thoại: <strong class="text-dark bg-warning px-2 py-1 rounded">@ViewBag.Phone</strong> đã được ghi nhận thành công vĩnh viễn vào cơ sở dữ liệu hệ thống.
+        </p>
+        <p class="text-muted small">Shipper sẽ liên hệ tới số máy này trước khi giao hàng.</p>
+        <hr class="my-4">
+        <div class="d-grid">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg fw-bold rounded-pill" style="background-color: #002d72; border: none;"><i class="fa-solid fa-house me-2"></i> Quay về trang chủ</a>
+        </div>
+    </div>
+</div>

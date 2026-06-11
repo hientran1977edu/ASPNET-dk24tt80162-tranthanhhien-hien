@@ -1,0 +1,113 @@
+﻿@model IEnumerable<WebsiteBanLaptop.Controllers.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-dark mb-4"><i class="fa-solid fa-cart-shopping me-2 text-primary"></i>GIỎ HÀNG CỦA BẠN</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger fw-bold shadow-sm">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center my-5 p-5 bg-light rounded shadow-sm">
+            <i class="fa-solid fa-bag-shopping display-1 text-muted mb-3"></i>
+            <h4 class="text-secondary">Giỏ hàng của bạn đang trống trơn!</h4>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary rounded-pill px-4 mt-2" style="background-color: #002d72; border:none;">Quay lại mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-3 p-3">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Giá</th>
+                                    <th style="width: 140px;">Số lượng</th>
+                                    <th>Tổng tiền</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-3">
+                                                <img src="~/images/@item.ImageURL" style="width: 60px; height: 60px; object-fit: contain;">
+                                                <span class="fw-bold small text-dark">@item.ProductName</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-danger fw-semibold">@item.Price.ToString("#,##0") ₫</td>
+                                        <td>
+                                            <form asp-action="UpdateQuantity" method="get">
+                                                <input type="hidden" name="id" value="@item.ProductID" />
+                                                <input type="number" name="quantity" value="@item.Quantity" class="form-control form-control-sm text-center" onchange="this.form.submit()" min="1" />
+                                            </form>
+                                        </td>
+                                        <td class="text-danger fw-bold">@((item.Price * item.Quantity).ToString("#,##0")) ₫</td>
+                                        <td>
+                                            <a asp-action="RemoveFromCart" asp-route-id="@item.ProductID" class="btn btn-sm btn-outline-danger border-0" onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?');"><i class="fa-solid fa-trash-can"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between border-top pt-3 mt-2">
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Tiếp tục mua sắm
+                        </a>
+                        <a asp-action="ClearCart" class="btn btn-danger btn-sm rounded-pill fw-bold px-3" onclick="return confirm('Bạn có chắc chắn muốn dọn sạch toàn bộ giỏ hàng không?');">
+                            <i class="fa-solid fa-trash me-1"></i> Xóa sạch giỏ hàng
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-3 p-4 bg-light">
+                    <h5 class="fw-bold border-bottom pb-3 text-dark">TÓM TẮT ĐƠN HÀNG</h5>
+
+                    <form asp-action="Checkout" method="post" class="mt-2">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark"><i class="fa-solid fa-phone text-primary me-1"></i> Số điện thoại nhận hàng:</label>
+                            <input type="text" name="phoneNumber" class="form-control form-control-lg border-2" placeholder="Nhập SĐT của bạn..." required pattern="[0-9]{10,11}" title="Số điện thoại phải từ 10-11 số thuần túy" />
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary">Tạm tính:</span>
+                            <span class="fw-semibold">@ViewBag.Total.ToString("#,##0") ₫</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary">Phí giao hàng:</span>
+                            <span class="text-success fw-bold">Miễn phí 🚚</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-bold">Tổng cộng:</span>
+                            <span class="fs-4 fw-bold text-danger">@ViewBag.Total.ToString("#,##0") ₫</span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold rounded-3 py-3 shadow-sm">
+                                <i class="fa-solid fa-circle-check me-2"></i> XÁC NHẬN ĐẶT HÀNG
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

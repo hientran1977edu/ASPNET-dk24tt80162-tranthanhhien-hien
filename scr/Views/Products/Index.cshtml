@@ -1,0 +1,197 @@
+﻿@model IEnumerable<WebsiteBanLaptop.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang Chủ - Hệ Thống Bán Laptop";
+}
+
+<div class="container mt-4">
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center" style="background: linear-gradient(135deg, #002d72 0%, #0056b3 100%); color: white;">
+        <h1 class="display-5 fw-bold">HỆ THỐNG CỬA HÀNG LAPTOP CHÍNH HÃNG</h1>
+        <p class="fs-5 text-white-50">Uy tín - Chất lượng - Phục vụ tận tâm</p>
+    </div>
+</div>
+
+<div class="container mb-4">
+    <div class="card shadow-sm border-0 p-3 bg-white border">
+        <form method="get" action="@Url.Action("Index", "Products")" class="row g-2 align-items-center">
+
+            <div class="col-md-2">
+                <input type="text" name="searchString" value="@Context.Request.Query["searchString"]" class="form-control" placeholder="Từ khóa tìm kiếm..." list="laptopNames" autocomplete="off" />
+                <datalist id="laptopNames">
+                    @if (Model != null)
+                    {
+                        foreach (var name in Model.Select(p => p.ProductName).Distinct())
+                        {
+                            <option value="@name"></option>
+                        }
+                    }
+                </datalist>
+            </div>
+
+            <div class="col-md-2">
+                <select name="brand" class="form-select">
+                    <option value="">-- Chọn Hãng máy --</option>
+                    @if (ViewBag.Brands != null)
+                    {
+                        foreach (var b in ViewBag.Brands)
+                        {
+                            if (Context.Request.Query["brand"] == b)
+                            {
+                                <option value="@b" selected>@b</option>
+                            }
+                            else
+                            {
+                                <option value="@b">@b</option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="categoryId" class="form-select">
+                    <option value="">-- Chọn nhu cầu sử dụng --</option>
+                    @if (ViewBag.Categories != null)
+                    {
+                        foreach (var cat in ViewBag.Categories)
+                        {
+                            if (Context.Request.Query["categoryId"] == cat.CategoryID.ToString())
+                            {
+                                <option value="@cat.CategoryID" selected>@cat.CategoryName</option>
+                            }
+                            else
+                            {
+                                <option value="@cat.CategoryID">@cat.CategoryName</option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="priceRange" class="form-select">
+                    <option value="">-- Mức giá ngân sách --</option>
+                    @if (Context.Request.Query["priceRange"] == "Duoi15")
+                    {
+                        <option value="Duoi15" selected>Dưới 15 triệu</option>
+                    }
+                    else
+                    {
+                        <option value="Duoi15">Dưới 15 triệu</option>
+                    }
+                    @if (Context.Request.Query["priceRange"] == "15To25")
+                    {
+                        <option value="15To25" selected>Từ 15 - 25 triệu</option>
+                    }
+                    else
+                    {
+                        <option value="15To25">Từ 15 - 25 triệu</option>
+                    }
+                    @if (Context.Request.Query["priceRange"] == "Tren25")
+                    {
+                        <option value="Tren25" selected>Trên 25 triệu</option>
+                    }
+                    else
+                    {
+                        <option value="Tren25">Trên 25 triệu</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1 fw-bold" style="background-color: #002d72; border: none;">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Lọc Máy
+                </button>
+                <a href="@Url.Action("Index", "Products")" class="btn btn-outline-secondary">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden bg-white border">
+
+                        <div class="p-3 text-center bg-white" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <img src="~/images/@item.ImageURL" class="img-fluid" style="max-height: 160px; object-fit: contain;" alt="@item.ProductName">
+                        </div>
+
+                        <div class="card-body p-3 bg-white border-top">
+                            <h6 class="card-title fw-bold text-dark text-truncate mb-2">@item.ProductName</h6>
+
+                            <div class="mb-2">
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill small">
+                                    Còn kho: @item.Quantity máy
+                                </span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                @if (!string.IsNullOrEmpty(item.CPU))
+                                {
+                                    <span class="badge bg-secondary text-white small">💻 @item.CPU</span>
+                                }
+                                @if (!string.IsNullOrEmpty(item.RAM))
+                                {
+                                    <span class="badge bg-secondary text-white small">📟 RAM: @item.RAM</span>
+                                }
+                                @if (!string.IsNullOrEmpty(item.HardDrive))
+                                {
+                                    <span class="badge bg-secondary text-white small">💾 SSD @item.HardDrive</span>
+                                }
+                            </div>
+
+                            <div class="text-danger fw-bold fs-5 mb-3">
+                                @item.Price.ToString("#,##0") <span class="text-decoration-underline">đ</span>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2 mt-auto">
+
+                                @if (Context.Session.GetString("AdminRole") == "IsAdmin")
+                                {
+                                    <div class="d-grid mb-1">
+                                        <a asp-action="Details" asp-route-id="@item.ProductID" class="btn btn-outline-secondary btn-sm rounded-pill py-2">
+                                            <i class="fa-solid fa-eye me-1"></i> Xem chi tiết máy
+                                        </a>
+                                    </div>
+                                    <div class="d-flex gap-2 border-top pt-2 mt-1 justify-content-between">
+                                        <a asp-action="Edit" asp-route-id="@item.ProductID" class="btn btn-warning btn-sm flex-grow-1 text-dark rounded-pill fw-bold small">
+                                            <i class="fa-solid fa-pen-to-square me-1"></i> Sửa máy
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.ProductID" class="btn btn-danger btn-sm flex-grow-1 rounded-pill fw-bold small" onclick="return confirm('Bạn có chắc chắn muốn xóa máy này không?');">
+                                            <i class="fa-solid fa-trash me-1"></i> Xóa
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="Details" asp-route-id="@item.ProductID" class="btn btn-outline-secondary btn-sm flex-grow-1 rounded-pill">Chi tiết</a>
+                                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.ProductID" class="btn btn-primary btn-sm flex-grow-1 rounded-pill fw-bold" style="background-color: #002d72; border: none;">
+                                            Mua ngay
+                                        </a>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5 card shadow-sm border-0 bg-white border">
+                <p class="text-muted fs-5 mb-0"><i class="fa-solid fa-box-open me-2"></i>Không có sản phẩm nào phù hợp với bộ lọc hiện tại.</p>
+            </div>
+        }
+    </div>
+</div>

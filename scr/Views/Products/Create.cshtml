@@ -1,0 +1,162 @@
+﻿@model WebsiteBanLaptop.Models.Product
+
+@{
+    ViewData["Title"] = "Thêm Laptop Mới - Upload Ảnh";
+    // Ép kiểu an toàn dữ liệu danh sách mẫu máy truyền từ Controller sang
+    var templates = ViewBag.Templates as List<WebsiteBanLaptop.Models.ProductTemplate> ?? new List<WebsiteBanLaptop.Models.ProductTemplate>();
+}
+
+<div class="container mt-5" style="max-width: 850px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header text-white text-center py-4" style="background-color: #002d72;">
+            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-cloud-arrow-up me-2 text-warning"></i>QUẢN LÝ KHO - UPLOAD ẢNH TRỰC TIẾP</h3>
+            <small class="text-white-50">Hệ thống tự động lưu file ảnh vào thư mục mã nguồn</small>
+        </div>
+        <div class="card-body p-5">
+
+            <div class="mb-4 p-3 bg-light rounded-3 border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label fw-bold text-secondary mb-0">
+                        <i class="fa-solid fa-wand-magic-sparkles me-1 text-primary"></i> Click nhập nhanh theo mẫu máy:
+                    </label>
+                    <a asp-controller="ProductTemplates" asp-action="Index" target="_blank" class="btn btn-xs btn-dark rounded-pill px-3" style="font-size: 11px;">
+                        <i class="fa-solid fa-gear me-1"></i> Quản lý bộ mẫu máy
+                    </a>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    @if (templates.Any())
+                    {
+                        @foreach (var t in templates)
+                        {
+                            <button type="button" class="btn btn-sm @(string.IsNullOrEmpty(t.ButtonColorClass) ? "btn-outline-primary" : t.ButtonColorClass) fw-semibold rounded-pill"
+                                    onclick="fillTemplateDynamic({
+                                                productName: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.ProductName))',
+                                                price: '@t.Price.ToString("F0")',
+                                                cpu: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.CPU))',
+                                                ram: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.RAM))',
+                                                hardDrive: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.HardDrive))',
+                                                vga: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.VGA))',
+                                                screenSize: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(t.ScreenSize))'
+                                            })">
+                                💻 @t.TemplateName
+                            </button>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-muted small ps-1">
+                            <i class="fa-solid fa-circle-info me-1 text-secondary"></i> Bộ mẫu máy hiện đang trống. Hãy bấm nút quản lý để thêm mẫu mới!
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label asp-for="ProductName" class="form-label fw-bold">Tên Laptop</label>
+                        <input asp-for="ProductName" id="txtProductName" class="form-control" placeholder="Ví dụ: ASUS ROG Strix G16" />
+                        <span asp-validation-for="ProductName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="control-label fw-bold text-dark">Nhu cầu sử dụng (Danh mục)</label>
+                        <select name="CategoryID" class="form-select" asp-items="ViewBag.CategoryID" required>
+                            <option value="">-- Click chọn nhu cầu phù hợp với máy --</option>
+                        </select>
+                        <span class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label fw-bold">Giá bán (VNĐ)</label>
+                        <div class="input-group">
+                            <input asp-for="Price" id="txtPrice" class="form-control" type="number" placeholder="Gõ 25000 rồi bấm +000" />
+                            <button class="btn btn-secondary fw-bold" type="button" onclick="addThousand()">+000</button>
+                        </div>
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                        <small class="text-muted" id="lblPriceString"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Quantity" class="form-label fw-bold">Số lượng nhập kho</label>
+                        <input asp-for="Quantity" class="form-control" type="number" value="10" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-primary"><i class="fa-solid fa-image me-1"></i> Chọn hình ảnh Laptop từ máy tính</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        <small class="text-muted">Hệ thống chấp nhận các định dạng file ảnh: .png, .jpg, .jpeg, .webp</small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="CPU" class="form-label fw-bold">Bộ vi xử lý (CPU)</label>
+                        <input asp-for="CPU" id="txtCPU" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="RAM" class="form-label fw-bold">Bộ nhớ (RAM)</label>
+                        <input asp-for="RAM" id="txtRAM" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="HardDrive" class="form-label fw-bold">Ổ cứng</label>
+                        <input asp-for="HardDrive" id="txtHardDrive" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="VGA" class="form-label fw-bold">Card đồ họa (VGA)</label>
+                        <input asp-for="VGA" id="txtVGA" class="form-control" />
+                    </div>
+                    <div class="col-md-12">
+                        <label asp-for="ScreenSize" class="form-label fw-bold">Kích thước màn hình</label>
+                        <input asp-for="ScreenSize" id="txtScreenSize" class="form-control" />
+                    </div>
+
+                    <input type="hidden" asp-for="CategoryID" value="1" />
+                </div>
+
+                <div class="d-flex justify-content-between mt-4 border-top pt-3">
+                    <a asp-action="Index" class="btn btn-light rounded-pill px-4">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-success rounded-pill px-5 fw-bold"><i class="fa-solid fa-floppy-disk me-1"></i> Lưu sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addThousand() {
+            var priceInput = document.getElementById("txtPrice");
+            var currentVal = priceInput.value;
+            if (currentVal !== "") {
+                priceInput.value = parseInt(currentVal) * 1000;
+                formatPriceLabel();
+            }
+        }
+
+        document.getElementById("txtPrice").addEventListener("input", formatPriceLabel);
+        function formatPriceLabel() {
+            var val = document.getElementById("txtPrice").value;
+            if(val) {
+                document.getElementById("lblPriceString").innerText = "👉 Số tiền hiện tại: " + parseInt(val).toLocaleString('vi-VN') + " VNĐ";
+            } else {
+                document.getElementById("lblPriceString").innerText = "";
+            }
+        }
+
+        // HÀM TIẾP NHẬN ĐỐI TƯỢNG DATA ĐỘNG TỪ SQL SERVER
+        function fillTemplateDynamic(data) {
+            document.getElementById("txtProductName").value = data.productName;
+            document.getElementById("txtPrice").value = data.price;
+            document.getElementById("txtCPU").value = data.cpu;
+            document.getElementById("txtRAM").value = data.ram;
+            document.getElementById("txtHardDrive").value = data.hardDrive;
+            document.getElementById("txtVGA").value = data.vga;
+            document.getElementById("txtScreenSize").value = data.screenSize;
+
+            formatPriceLabel();
+        }
+    </script>
+}
